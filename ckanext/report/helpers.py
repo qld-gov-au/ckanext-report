@@ -1,6 +1,3 @@
-# encoding: utf-8
-
-from six.moves import range
 
 from ckan import model
 from ckan.lib import helpers
@@ -16,8 +13,8 @@ def relative_url_for(**kwargs):
     '''
     # Restrict the request params to the same action & controller, to avoid
     # being an open redirect.
-    disallowed_params = set(('controller', 'action', 'anchor', 'host',
-                             'protocol', 'qualified'))
+    disallowed_params = {'controller', 'action', 'anchor', 'host',
+                         'protocol', 'qualified'}
     user_specified_params = [(k, v) for k, v in tk.request.values.items()
                              if k not in disallowed_params]
     from flask import request

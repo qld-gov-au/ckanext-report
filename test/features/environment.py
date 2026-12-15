@@ -1,4 +1,3 @@
-# encoding: utf-8
 
 import os
 
@@ -19,45 +18,45 @@ REMOTE_CHROME_URL = 'http://chrome:4444/wd/hub'
 # @see bin/init.sh for credentials.
 PERSONAS = {
     'SysAdmin': {
-        'name': u'admin',
-        'email': u'admin@localhost',
-        'password': u'Password123!'
+        'name': 'admin',
+        'email': 'admin@localhost',
+        'password': 'Password123!'
     },
     'Unauthenticated': {
-        'name': u'',
-        'email': u'',
-        'password': u''
+        'name': '',
+        'email': '',
+        'password': ''
     },
     # This user will not be assigned to any organisations
     'CKANUser': {
-        'name': u'ckan_user',
-        'email': u'ckan_user@localhost',
-        'password': u'Password123!'
+        'name': 'ckan_user',
+        'email': 'ckan_user@localhost',
+        'password': 'Password123!'
     },
     'TestOrgAdmin': {
-        'name': u'test_org_admin',
-        'email': u'test_org_admin@localhost',
-        'password': u'Password123!'
+        'name': 'test_org_admin',
+        'email': 'test_org_admin@localhost',
+        'password': 'Password123!'
     },
     'TestOrgEditor': {
-        'name': u'test_org_editor',
-        'email': u'test_org_editor@localhost',
-        'password': u'Password123!'
+        'name': 'test_org_editor',
+        'email': 'test_org_editor@localhost',
+        'password': 'Password123!'
     },
     'TestOrgMember': {
-        'name': u'test_org_member',
-        'email': u'test_org_member@localhost',
-        'password': u'Password123!'
+        'name': 'test_org_member',
+        'email': 'test_org_member@localhost',
+        'password': 'Password123!'
     },
     'ReportingOrgAdmin': {
-        'name': u'report_admin',
-        'email': u'report_admin@localhost',
-        'password': u'Password123!'
+        'name': 'report_admin',
+        'email': 'report_admin@localhost',
+        'password': 'Password123!'
     },
     'ReportingOrgEditor': {
-        'name': u'report_editor',
-        'email': u'report_editor@localhost',
-        'password': u'Password123!'
+        'name': 'report_editor',
+        'email': 'report_editor@localhost',
+        'password': 'Password123!'
     }
 }
 
@@ -96,7 +95,7 @@ def before_scenario(context, scenario):
         driver_name="remote", browser="chrome",
         command_executor=REMOTE_CHROME_URL
     )
-    for persona_name in PERSONAS.keys():
+    for persona_name in PERSONAS:
         context.browsers[persona_name] = remote_browser
     # Set personas.
     context.personas = PERSONAS
