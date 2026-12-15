@@ -1,10 +1,9 @@
 '''
 These functions are for use by other extensions for their reports.
 '''
-from datetime import datetime
-import six
-from six.moves import cStringIO as StringIO, zip
 from collections import OrderedDict
+from datetime import datetime
+from io import StringIO
 
 import ckan.plugins as p
 from ckan.plugins.toolkit import config
@@ -32,8 +31,7 @@ def go_down_tree(organization):
     '''
     yield organization
     for child in organization.get_children_groups(type='organization'):
-        for grandchild in go_down_tree(child):
-            yield grandchild
+        yield from go_down_tree(child)
 
 
 def filter_by_organizations(query, organization, include_sub_organizations):
@@ -43,7 +41,7 @@ def filter_by_organizations(query, organization, include_sub_organizations):
     from ckan import model
     if not organization:
         return query
-    if isinstance(organization, six.string_types):
+    if isinstance(organization, str):
         organization = model.Group.get(organization)
         assert organization
     if include_sub_organizations:
@@ -85,7 +83,7 @@ def make_csv_from_dicts(rows):
     for row in rows:
         new_headers = set(row.keys()) - headers_set
         headers_set |= new_headers
-        for header in row.keys():
+        for header in row:
             if header in new_headers:
                 headers_ordered.append(header)
     csvwriter.writerow(headers_ordered)
@@ -96,7 +94,7 @@ def make_csv_from_dicts(rows):
             if isinstance(item, datetime):
                 item = item.strftime('%Y-%m-%d %H:%M')
             elif isinstance(item, (int, float, list, tuple)):
-                item = six.text_type(item)
+                item = str(item)
             elif item is None:
                 item = ''
             else:
@@ -104,8 +102,8 @@ def make_csv_from_dicts(rows):
             items.append(item)
         try:
             csvwriter.writerow(items)
-        except Exception as e:
-            raise Exception("%s: %s, %s" % (e, row, items))
+        except (csv.Error, TypeError, UnicodeEncodeError, OSError) as e:
+            raise csv.Error(f"{e}: {row}, {items}") from e
     csvout.seek(0)
     return csvout.read()
 

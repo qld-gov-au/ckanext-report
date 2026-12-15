@@ -1,6 +1,7 @@
-from ckanext.report.report_registry import ReportRegistry
 import ckan.plugins as p
-import ckan.logic as logic
+from ckan import logic
+
+from ckanext.report.report_registry import ReportRegistry
 
 
 @logic.side_effect_free
@@ -43,7 +44,7 @@ def report_show(context=None, data_dict=None):
     try:
         report = ReportRegistry.instance().get_report(id)
     except KeyError:
-        raise p.toolkit.ObjectNotFound('Report not found: %s' % id)
+        raise p.toolkit.ObjectNotFound(f'Report not found: {id}')
 
     return report.as_dict()
 

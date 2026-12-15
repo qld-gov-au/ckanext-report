@@ -1,4 +1,3 @@
-# encoding: utf-8
 
 import ckan.plugins as p
 
@@ -47,7 +46,7 @@ class ReportCommand(p.toolkit.CkanCommand):
     min_args = 1
 
     def __init__(self, name):
-        super(ReportCommand, self).__init__(name)
+        super().__init__(name)
 
     def command(self):
         import logging
@@ -71,7 +70,7 @@ class ReportCommand(p.toolkit.CkanCommand):
             if message:
                 self.parser.error(message)
         else:
-            self.parser.error('Command not recognized: %r' % cmd)
+            self.parser.error(f'Command not recognized: {cmd}')
 
     def _initdb(self):
         utils.initdb()
