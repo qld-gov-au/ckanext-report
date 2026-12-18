@@ -1,4 +1,3 @@
-# encoding: utf-8
 
 from ckan.tests import helpers
 
@@ -11,10 +10,10 @@ def _get_response_body(response):
     elif hasattr(response, 'get_data'):
         return response.get_data(as_text=True)
     else:
-        raise Exception("Unrecognised response object: [{}]".format(response))
+        raise RuntimeError(f"Unrecognised response object: [{response}]")
 
 
-class TestController():
+class TestController:
 
     def setup_method(self, test_function):
         self.app = helpers._get_test_app()

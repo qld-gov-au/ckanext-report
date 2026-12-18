@@ -1,15 +1,20 @@
-# encoding: utf-8
 
 import datetime
-import logging
-import json
 
-from sqlalchemy import types, Table, Column, Index
-from sqlalchemy.ext.declarative import declarative_base
+try:
+    from datetime import UTC
+except ImportError:
+    from datetime import timezone
+    UTC = timezone.utc  # noqa: UP017
+
+import json
+import logging
+from collections import OrderedDict
 
 from ckan import model
-from collections import OrderedDict
 from ckan.model.meta import metadata
+from sqlalchemy import Column, Index, Table, types
+from sqlalchemy.ext.declarative import declarative_base
 
 log = logging.getLogger(__name__)
 
@@ -22,7 +27,7 @@ data_cache_table = Table(
     Column('object_id', types.UnicodeText, index=True),
     Column('key', types.UnicodeText, nullable=False),
     Column('value', types.UnicodeText),
-    Column('created', types.DateTime, default=datetime.datetime.utcnow),
+    Column('created', types.DateTime, default=lambda: datetime.datetime.now(tz=UTC).replace(tzinfo=None)),
 )
 Index('idx_data_cache_object_id_key', data_cache_table.c.object_id,
       data_cache_table.c.key)
@@ -81,7 +86,7 @@ class DataCache(Base):
             return (None, None)
 
         if max_age:
-            age = datetime.datetime.utcnow() - item.created
+            age = datetime.datetime.now(tz=UTC).replace(tzinfo=None) - item.created
             if age > max_age:
                 log.debug('Cache not returned - it is older than requested %s/%s %r > %r',
                           object_id, key, age, max_age)
@@ -119,7 +124,7 @@ class DataCache(Base):
             model.Session.add(item)
         else:
             item.value = value
-        item.created = datetime.datetime.utcnow()
+        item.created = datetime.datetime.now(tz=UTC).replace(tzinfo=None)
 
         log.debug('Cache save: %s/%s', object_id, key)
         model.Session.flush()

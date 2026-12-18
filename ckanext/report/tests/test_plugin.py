@@ -1,4 +1,3 @@
-# encoding: utf-8
 
 import pytest
 from ckan.plugins import toolkit as tk
@@ -25,51 +24,51 @@ def report_setup():
     report_model.init_tables()
 
 
-@pytest.mark.ckan_config(u'ckan.plugins', u'report tagless_report')
-@pytest.mark.usefixtures(u'clean_db', u'with_plugins', u'report_setup')
-class TestReportPlugin(object):
+@pytest.mark.ckan_config('ckan.plugins', 'report tagless_report')
+@pytest.mark.usefixtures('clean_db', 'with_plugins', 'report_setup')
+class TestReportPlugin:
 
     def test_report_routes(self, app):
-        u"""Test report routes"""
-        res = app.get(u'/report')
+        """Test report routes"""
+        res = app.get('/report')
 
-        _assert_in_body(u"Reports", res)
+        _assert_in_body("Reports", res)
 
     def test_tagless_report_listed(self, app):
-        u"""Test tagless report is listed on report page"""
-        res = app.get(u'/report')
+        """Test tagless report is listed on report page"""
+        res = app.get('/report')
 
-        _assert_in_body(u'Tagless datasets', res)
-        _assert_in_body(u'href="/report/tagless-datasets"', res)
+        _assert_in_body('Tagless datasets', res)
+        _assert_in_body('href="/report/tagless-datasets"', res)
 
     def test_tagless_report(self, app):
-        u"""Test tagless report generation"""
-        res = app.get(u'/report/tagless-datasets')
+        """Test tagless report generation"""
+        res = app.get('/report/tagless-datasets')
 
-        _assert_in_body(u"Datasets which have no tags.", res)
+        _assert_in_body("Datasets which have no tags.", res)
         _assert_in_body('<h3>Results</h3>', res)
 
     def test_tagless_report_csv(self, app):
-        u"""Test tagless report generation"""
+        """Test tagless report generation"""
         org = factories.Organization()
-        dataset1 = factories.Dataset(owner_org=org['id'])  # noqa F841
-        dataset2 = factories.Dataset(owner_org=org['id'])  # noqa F841
+        factories.Dataset(owner_org=org['id'])
+        factories.Dataset(owner_org=org['id'])
 
-        res = app.get(u'/report/tagless-datasets?format=csv')
+        res = app.get('/report/tagless-datasets?format=csv')
         _assert_status(res, 200)
 
     def test_tagless_report_json(self, app):
-        u"""Test tagless report generation"""
+        """Test tagless report generation"""
         org = factories.Organization()
-        dataset1 = factories.Dataset(owner_org=org['id'])  # noqa F841
-        dataset2 = factories.Dataset(owner_org=org['id'])  # noqa F841
-        res = app.get(u'/report/tagless-datasets?format=json')
+        factories.Dataset(owner_org=org['id'])
+        factories.Dataset(owner_org=org['id'])
+        res = app.get('/report/tagless-datasets?format=json')
         _assert_status(res, 200)
 
     def test_tagless_report_refresh_ok(self, app):
-        u"""Test tagless refresh report"""
+        """Test tagless refresh report"""
         org = factories.Organization()
-        dataset = factories.Dataset(owner_org=org['id'])  # noqa F841
+        factories.Dataset(owner_org=org['id'])
         if tk.check_ckan_version(min_version="2.10"):
             user = factories.SysadminWithToken()
             headers = {"Authorization": user["token"]}

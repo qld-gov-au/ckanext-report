@@ -1,6 +1,6 @@
-from ckanext.report.report_registry import ReportRegistry
+from ckan import logic
 
-import ckan.logic as logic
+from ckanext.report.report_registry import ReportRegistry
 
 
 def report_refresh(context=None, data_dict=None):

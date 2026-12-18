@@ -1,5 +1,6 @@
-from ckanext.report.report_registry import ReportRegistry
 from ckan.logic import auth_allow_anonymous_access, get_or_bust
+
+from ckanext.report.report_registry import ReportRegistry
 
 
 @auth_allow_anonymous_access

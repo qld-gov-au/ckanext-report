@@ -1,21 +1,23 @@
-# encoding: utf-8
 
 import ckan.plugins as p
 from ckan.plugins import toolkit
 
+from . import blueprint, cli
 from . import helpers as h
 from .interfaces import IReport
-from .logic.action import get as action_get, update as action_update
-from .logic.auth import get as auth_get, update as auth_update
+from .logic.action import get as action_get
+from .logic.action import update as action_update
+from .logic.auth import get as auth_get
+from .logic.auth import update as auth_update
 
-from .plugin_mixins.flask_plugin import MixinPlugin
 
-
-class ReportPlugin(MixinPlugin, p.SingletonPlugin):
+class ReportPlugin(p.SingletonPlugin):
     p.implements(p.IConfigurer)
     p.implements(p.ITemplateHelpers)
     p.implements(p.IActions, inherit=True)
     p.implements(p.IAuthFunctions, inherit=True)
+    p.implements(p.IBlueprint)
+    p.implements(p.IClick)
 
     # IConfigurer
 
@@ -48,6 +50,16 @@ class ReportPlugin(MixinPlugin, p.SingletonPlugin):
                 'report_data_get': auth_get.report_data_get,
                 'report_key_get': auth_get.report_key_get,
                 'report_refresh': auth_update.report_refresh}
+
+    # IBlueprint
+
+    def get_blueprint(self):
+        return blueprint.get_blueprints()
+
+    # IClick
+
+    def get_commands(self):
+        return cli.get_commands()
 
 
 class TaglessReportPlugin(p.SingletonPlugin):
