@@ -38,7 +38,9 @@ def report_view(report_name, organization=None, refresh=False):
         log.error("Failed to get report")
         raise
 
-    args = t.request.values
+    # remove organization from form arguments
+    args = {k: v for k, v in t.request.values.items() if k != 'report_name'}
+    org_in_params = args.pop('organization', None)
     rule = t.request.url_rule.rule
     # ensure correct url is being used
     if organization or 'organization' in rule:
@@ -50,8 +52,7 @@ def report_view(report_name, organization=None, refresh=False):
         if org:
             # org is not supplied, but this report has a default value
             return t.redirect_to(t.url_for('report.org', report_name=report_name, organization=org, **args)), None
-    # remove organization from form arguments
-    org_in_params = args.pop('organization')
+
     if org_in_params:
         # organization should only be in the url - let the param overwrite the url.
         return t.redirect_to(t.url_for('report.org', report_name=report_name, organization=org_in_params, **args)), None
@@ -95,7 +96,7 @@ def report_view(report_name, organization=None, refresh=False):
         refresh = t.asbool(t.request.values.get('refresh'))
         if 'refresh' in options:
             options.pop('refresh')
-    except t.ValueError:
+    except ValueError:
         refresh = False
 
     # Refresh the cache if requested

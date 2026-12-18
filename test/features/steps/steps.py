@@ -1,6 +1,9 @@
 import uuid
 
 from behave import then, when
+from behaving.mail.steps import *  # noqa: F401, F403, RUF100
+from behaving.personas.steps import *  # noqa: F401, F403, RUF100
+from behaving.web.steps import *  # noqa: F401, F403, RUF100
 
 
 @when('I take a debugging screenshot')

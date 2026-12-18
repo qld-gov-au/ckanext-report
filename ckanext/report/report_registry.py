@@ -168,6 +168,8 @@ def extract_entity_name(option_dict):
 
 
 class ReportRegistry:
+    _instance = None
+    _reports = None
 
     @classmethod
     def instance(cls):
@@ -177,7 +179,6 @@ class ReportRegistry:
 
     def __init__(self):
         # register all the reports
-        self._instance = None
         self._reports = {}
         for plugin in p.PluginImplementations(IReport):
             report_info_dicts = plugin.register_reports()
@@ -200,7 +201,7 @@ class ReportRegistry:
 
     def refresh_cache_for_all_reports(self):
         '''Generates all the reports for all the option combinations and caches them.'''
-        for report in list(self._reports.values()):
+        for report in self._reports.values():
             report.refresh_cache_for_all_options()
 
 

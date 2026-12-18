@@ -27,7 +27,7 @@ data_cache_table = Table(
     Column('object_id', types.UnicodeText, index=True),
     Column('key', types.UnicodeText, nullable=False),
     Column('value', types.UnicodeText),
-    Column('created', types.DateTime, default=datetime.datetime.now(tz=UTC)),
+    Column('created', types.DateTime, default=lambda: datetime.datetime.now(tz=UTC).replace(tzinfo=None)),
 )
 Index('idx_data_cache_object_id_key', data_cache_table.c.object_id,
       data_cache_table.c.key)
@@ -86,7 +86,7 @@ class DataCache(Base):
             return (None, None)
 
         if max_age:
-            age = datetime.datetime.now(tz=UTC) - item.created
+            age = datetime.datetime.now(tz=UTC).replace(tzinfo=None) - item.created
             if age > max_age:
                 log.debug('Cache not returned - it is older than requested %s/%s %r > %r',
                           object_id, key, age, max_age)
@@ -124,7 +124,7 @@ class DataCache(Base):
             model.Session.add(item)
         else:
             item.value = value
-        item.created = datetime.datetime.now(tz=UTC)
+        item.created = datetime.datetime.now(tz=UTC).replace(tzinfo=None)
 
         log.debug('Cache save: %s/%s', object_id, key)
         model.Session.flush()
